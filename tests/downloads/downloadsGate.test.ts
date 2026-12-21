@@ -20,7 +20,7 @@ describe('DownloadsGate', () => {
         expect(DownloadsGate({ native, bindings: bindings(true), enabled: false })).toBe(native);
     });
     it('shows Game Glance\'s page otherwise', () => {
-        const out = DownloadsGate({ native, bindings: bindings(true) }) as ReactElement;
+        const out = DownloadsGate({ native, bindings: bindings(true), enabled: true }) as ReactElement;
         expect(out.type).toBe(DownloadsPage);
     });
 });

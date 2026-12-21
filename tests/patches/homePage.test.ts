@@ -1,11 +1,15 @@
 import { RoutePatch, routerHook } from '@decky/api';
 import { afterPatch } from '@decky/ui';
 import { Component, createElement, memo, ReactElement } from 'react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { settings } from '../../src/data/settings';
 import { HomeGate } from '../../src/home/HomeGate';
 import { RouteGuard } from '../../src/home/RouteGuard';
 import { patchHomePage } from '../../src/patches/homePage';
+
+beforeEach(async () => {
+    await settings.setSpotlightHome(false);
+});
 
 afterEach(async () => {
     vi.restoreAllMocks();
