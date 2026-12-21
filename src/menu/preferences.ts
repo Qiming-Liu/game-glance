@@ -12,7 +12,7 @@ export interface MenuPreferences {
 }
 const KEY = 'menu:preferences';
 const MOCK_IDS: Record<number, PinnedSectionId> = { 0: 'navigate', 1: 'quick-settings', 2: 'performance', 3: 'social', 4: 'plugins', 6: 'soundtrack', 7: 'help' };
-function snapshot(enabled: boolean, pins: readonly PinnedSectionId[], socialKeyboard: SocialKeyboardMode = 'compact', restyleSteamSettings = false): MenuPreferences {
+function snapshot(enabled: boolean, pins: readonly PinnedSectionId[], socialKeyboard: SocialKeyboardMode = 'compact', restyleSteamSettings = true): MenuPreferences {
     return Object.freeze({ version: 1, enabled, socialKeyboard, restyleSteamSettings, pins: Object.freeze([...pins]) });
 }
 function readPins(raw: Record<string, unknown>): PinnedSectionId[] {
@@ -45,7 +45,7 @@ export function createMenuPreferences(kv: KvBackend) {
                     const value = await kv.get(KEY);
                     const raw = value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : {};
                     futureSchema = typeof raw.version === 'number' && raw.version > 1;
-                    current = futureSchema ? snapshot(false, DEFAULT_PINS) : snapshot(raw.enabled === true, readPins(raw), raw.socialKeyboard === 'radial' ? 'radial' : 'compact', raw.restyleSteamSettings === true);
+                    current = futureSchema ? snapshot(false, DEFAULT_PINS) : snapshot(raw.enabled === true, readPins(raw), raw.socialKeyboard === 'radial' ? 'radial' : 'compact', raw.restyleSteamSettings !== false);
                     loadState = 'ready';
                 } catch (error) { loadState = 'failed'; throw error; }
                 finally { loading = undefined; emit(); }

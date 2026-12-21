@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { RECENT_ROW, RowSort, rowSortOf } from '../home/collections';
-import { FEED_TABS_DEFAULT, FeedTabs, feedTabsOf } from '../home/feedTabs';
-import { assignSlot, DEFAULT_SLOTS, GameInfoSlots, infoSlotsOf, SlotIndex, StatId } from '../logic/infoSlots';
+import { FeedTabs, feedTabsOf } from '../home/feedTabs';
+import { assignSlot, GameInfoSlots, infoSlotsOf, SlotIndex, StatId } from '../logic/infoSlots';
 import type { FeedTab } from '../home/feedLayout';
 import { HeroFit, heroFitOf } from '../home/heroFit';
 import { RecommendedRow, recommendedRowOf } from '../home/recommendedRow';
@@ -65,7 +65,7 @@ export interface Settings {
 }
 
 const KEY = 'settings';
-const DEFAULTS: Settings = { enabled: true, autoPreload: true, spotlightHome: false, wishlistDeals: false, cleanPage: false, homeStatusBar: true, homeExpandedControls: false, chromeEveryPage: false, libraryPage: false, mediaPage: true, downloadsPage: true, storagePage: true, settingsPage: true, statusAvatar: false, gameLogo: false, titleSize: 'large', accentMode: 'adaptive', accentColor: DEFAULT_ACCENT, storePill: true, familyPill: true, playerCountPill: true, homeRow: RECENT_ROW, homeRowSort: 'lastPlayed', homeRowStyle: 'steam', homeGrayUninstalled: true, heroFit: 'fill', pageShading: 'bottom', feedTabs: FEED_TABS_DEFAULT, infoSlots: DEFAULT_SLOTS, screensaver: SCREENSAVER_DEFAULTS, achievementPins: {}, recommendedRow: 'playNext', coverShape: 'portrait', coverCorners: 'round', hltbTier: 'main', homeBack: 'menu', libraryStats: [...DEFAULT_LIBRARY_STATS], libraryCollections: true };
+const DEFAULTS: Settings = { enabled: true, autoPreload: false, spotlightHome: true, wishlistDeals: true, cleanPage: true, homeStatusBar: false, homeExpandedControls: true, chromeEveryPage: true, libraryPage: true, mediaPage: false, downloadsPage: false, storagePage: false, settingsPage: false, statusAvatar: false, gameLogo: true, titleSize: 'large', accentMode: 'adaptive', accentColor: DEFAULT_ACCENT, storePill: true, familyPill: true, playerCountPill: true, homeRow: RECENT_ROW, homeRowSort: 'lastPlayed', homeRowStyle: 'steam', homeGrayUninstalled: true, heroFit: 'fill', pageShading: 'bottom', feedTabs: { news: false, friends: false, recommended: false }, infoSlots: { stats: ['played', 'achievements', 'metacritic'], featured: 'hltb' }, screensaver: SCREENSAVER_DEFAULTS, achievementPins: {}, recommendedRow: 'playNext', coverShape: 'portrait', coverCorners: 'round', hltbTier: 'main', homeBack: 'menu', libraryStats: [...DEFAULT_LIBRARY_STATS], libraryCollections: true };
 
 export function createSettingsStore(kv: KvBackend) {
     let current: Settings = { ...DEFAULTS };
@@ -98,7 +98,7 @@ export function createSettingsStore(kv: KvBackend) {
                 chromeEveryPage: pick('chromeEveryPage'),
                 libraryPage: pick('libraryPage'),
                 // Before rc.5 the Media switch did nothing and old installs may hold a stale false: only a choice made since counts.
-                mediaPage: raw?.mediaPageChosen === true ? pick('mediaPage') : true,
+                mediaPage: raw?.mediaPageChosen === true ? pick('mediaPage') : DEFAULTS.mediaPage,
                 downloadsPage: pick('downloadsPage'),
                 storagePage: pick('storagePage'),
                 settingsPage: pick('settingsPage'),
@@ -119,8 +119,8 @@ export function createSettingsStore(kv: KvBackend) {
                 heroFit: heroFitOf(raw?.heroFit),
                 recommendedRow: recommendedRowOf(raw?.recommendedRow),
                 pageShading: pageShadingOf(raw?.pageShading),
-                feedTabs: feedTabsOf(raw?.feedTabs),
-                infoSlots: infoSlotsOf(raw?.infoSlots),
+                feedTabs: raw?.feedTabs === undefined ? { ...DEFAULTS.feedTabs } : feedTabsOf(raw.feedTabs),
+                infoSlots: raw?.infoSlots === undefined ? DEFAULTS.infoSlots : infoSlotsOf(raw.infoSlots),
                 screensaver: readScreensaverOptions(raw?.screensaver),
                 achievementPins: achievementPinsOf(raw?.achievementPins),
                 coverShape: coverShapeOf(raw?.coverShape),
