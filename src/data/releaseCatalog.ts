@@ -4,7 +4,7 @@ import { isNewer, isPreRelease, parseVersion, pickRelease, Release } from './upd
 
 const FRESH_KEY = 'update:catalog:fresh:v2';
 const SNAPSHOT_KEY = 'update:catalog:complete';
-const RELEASES = 'https://api.github.com/repos/michpalm/game-glance/releases';
+const RELEASES = 'https://api.github.com/repos/Qiming-Liu/game-glance/releases';
 
 /** Installable stable releases and explicitly marked prereleases, newest first. */
 export function pickVersionCatalog(rows: unknown[]): Release[] {

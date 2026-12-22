@@ -89,10 +89,10 @@ describe('checkForUpdate', () => {
 describe('installUpdate', () => {
     const r = { version: '2.1.0', url: 'https://github.com/a/game-glance.zip', sha256: SHA };
 
-    it('hands the release to Decky\'s installer as an update of "Game Glance"', async () => {
+    it('hands the release to Decky\'s installer as an update of "Game Glance+"', async () => {
         const call = vi.fn(async () => undefined);
         expect(await installUpdate(r, { call })).toBe(true);
-        expect(call).toHaveBeenCalledWith('utilities/install_plugin', r.url, 'Game Glance', '2.1.0', SHA, 2);
+        expect(call).toHaveBeenCalledWith('utilities/install_plugin', r.url, 'Game Glance+', '2.1.0', SHA, 2);
     });
     it('false without Decky\'s router or when the call fails', async () => {
         const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
@@ -149,9 +149,9 @@ describe('install a chosen version', () => {
         const call = vi.fn(async () => undefined);
         const r = { version: '3.5.0', url: 'https://github.com/michpalm/game-glance/releases/download/v3.5.0/game-glance.zip', sha256: SHA };
         expect(await installVersion(r, '4.0.0', { call })).toBe(true);
-        expect(call).toHaveBeenLastCalledWith('utilities/install_plugin', r.url, 'Game Glance', '3.5.0', SHA, 3);
+        expect(call).toHaveBeenLastCalledWith('utilities/install_plugin', r.url, 'Game Glance+', '3.5.0', SHA, 3);
         expect(await installVersion(r, '3.4.1', { call })).toBe(true);
-        expect(call).toHaveBeenLastCalledWith('utilities/install_plugin', r.url, 'Game Glance', '3.5.0', SHA, 2);
+        expect(call).toHaveBeenLastCalledWith('utilities/install_plugin', r.url, 'Game Glance+', '3.5.0', SHA, 2);
     });
     it('does not reinstall the current version or start an install with an unknown current version', async () => {
         const { installVersion } = await import('../../src/data/update');
@@ -201,7 +201,7 @@ it('keeps prereleases out of automatic updates and allows deliberate upgrade and
     const stable = pickRelease(release({ tag_name: 'v3.6.1' }))!;
     const call = vi.fn(async () => undefined);
     expect(await installVersion(beta, stable.version, { call })).toBe(true);
-    expect(call).toHaveBeenLastCalledWith('utilities/install_plugin', beta.url, 'Game Glance', beta.version, beta.sha256, 2);
+    expect(call).toHaveBeenLastCalledWith('utilities/install_plugin', beta.url, 'Game Glance+', beta.version, beta.sha256, 2);
     expect(await installVersion(stable, beta.version, { call })).toBe(true);
-    expect(call).toHaveBeenLastCalledWith('utilities/install_plugin', stable.url, 'Game Glance', stable.version, stable.sha256, 3);
+    expect(call).toHaveBeenLastCalledWith('utilities/install_plugin', stable.url, 'Game Glance+', stable.version, stable.sha256, 3);
 });

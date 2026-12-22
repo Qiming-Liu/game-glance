@@ -10,7 +10,7 @@ function tree(node: ReactNode): ReactElement<Record<string, any>>[] {
     return [element, ...tree(element.props.children)];
 }
 const icon = createElement('svg', { id: 'own-icon' });
-const plugins = [{ name: 'Unifideck', version: '0.7.6', icon }, { name: 'Game Glance', version: '4.0.0', icon: null }];
+const plugins = [{ name: 'Unifideck', version: '0.7.6', icon }, { name: 'Game Glance+', version: '4.0.0', icon: null }];
 
 it('lists each plugin by name and version under Plugins, with Open in Steam in the heading', () => {
     const openDecky = vi.fn();

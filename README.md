@@ -1,4 +1,6 @@
-# Game Glance
+# Game Glance+
+
+Game Glance+ is a fork of [Game Glance](https://github.com/michpalm/game-glance) by Michael Palma, with Chinese text (shown when Steam is set to Chinese) and a few fixes. Install it from this repository's [latest release](https://github.com/Qiming-Liu/game-glance/releases/latest).
 
 A [Decky Loader](https://decky.xyz) plugin for Steam's Game Mode. It turns each game's page into a full-screen view
 with everything about the game at a glance, and can replace Steam's Home with **Spotlight Home**: your games, one at a
@@ -37,7 +39,7 @@ Game Glance is not in the Decky plugin store. Install it from Game Mode, with no
 2. Go to Developer → **Install plugin from URL**, enter this link and choose **Install**:
 
    ```
-   https://github.com/michpalm/game-glance/releases/latest/download/game-glance.zip
+   https://github.com/Qiming-Liu/game-glance/releases/latest/download/game-glance.zip
    ```
 
    The link always points to the latest stable release.

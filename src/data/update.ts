@@ -9,7 +9,7 @@ import { cache, Cache, DAY_MS } from './cache';
  * uses: Decky asks to confirm, downloads, installs and reloads the plugin). Only the release's public metadata is
  * fetched from api.github.com; nothing about the user is sent.
  */
-export const RELEASES_URL = 'https://api.github.com/repos/michpalm/game-glance/releases/latest';
+export const RELEASES_URL = 'https://api.github.com/repos/Qiming-Liu/game-glance/releases/latest';
 /** The release asset Decky installs (scripts/package.sh builds it). */
 export const ASSET_NAME = 'game-glance.zip';
 /** The same zip uploaded under a versioned name ("game-glance-v2.0.0.zip", as v2.0.0 was): taken when there is no ASSET_NAME. */
