@@ -28,7 +28,7 @@ function routerDrawn(): boolean {
         typeof node?.pendingProps?.loggedIn === 'undefined' && node?.type?.toString().includes('Settings.Root()')));
 }
 
-export function startEarlyRouter(host: Host = window as unknown as Host, drawn: () => boolean = routerDrawn): () => void {
+export function startEarlyRouter(host: Host = globalThis as unknown as Host, drawn: () => boolean = routerDrawn): () => void {
     let timer: ReturnType<typeof setInterval> | undefined;
     const stop = () => {
         clearInterval(timer);

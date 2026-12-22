@@ -11,6 +11,12 @@ export function steamLanguageToLocale(lang: string): string {
     return LOCALES[lang.trim().toLowerCase()] ?? 'en-US';
 }
 
+/** The locale dates are written in: English puts the day first ("18 November"). */
+export function dateLocale(lang: string): string {
+    const locale = steamLanguageToLocale(lang);
+    return locale === 'en-US' ? 'en-GB' : locale;
+}
+
 export function minutesToHours(minutes: number): number {
     return Number.isFinite(minutes) && minutes > 0 ? minutes / 60 : 0;
 }

@@ -8,7 +8,7 @@ import { NAV_MAINTAIN_X } from '../home/focusZones';
 import { useProton } from '../data/useProton';
 import type { ProtonResult } from '../data/protondb';
 import { peekSteamLanguage } from '../data/steam';
-import { steamLanguageToLocale } from '../logic/format';
+import { dateLocale } from '../logic/format';
 import { tr } from '../i18n/steamText';
 import { browserStores, capsuleParts, capsuleUrls, customArtVersion, heroUrls } from '../home/artwork';
 import { isSquareArt, knownSquare, rememberSquare } from '../home/coverLook';
@@ -471,7 +471,7 @@ export function LibraryPage({ bindings, routeTab }: { bindings: LibraryBindings;
     }, [settled?.appId]);
     const settingsNow = useSettings();
     const proton = useProton(settled ? { appId: settled.appId, name: settled.name, isShortcut: settled.shortcut } : null, libraryProtonWanted(settingsNow.libraryStats), true);
-    const facts = settled ? glance(settled, knownStats(settled, proton), collectionsOf(snapshot, settled.appId), new Date(), settingsNow.libraryStats, settingsNow.libraryCollections, steamLanguageToLocale(peekSteamLanguage() ?? 'english')) : null;
+    const facts = settled ? glance(settled, knownStats(settled, proton), collectionsOf(snapshot, settled.appId), new Date(), settingsNow.libraryStats, settingsNow.libraryCollections, dateLocale(peekSteamLanguage() ?? 'english')) : null;
 
     // All games warmed in warmPriority's order (centre 0: the list is already in order); nothing waits for the highlight.
     useWarmup(priority, 0, true, id => ({ isShortcut: snapshot.games.find(g => g.appId === id)?.shortcut ?? false, heroic: null }), () => bump(n => n + 1), LIBRARY_WARM);

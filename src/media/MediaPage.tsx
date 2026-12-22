@@ -2,7 +2,7 @@ import { ConfirmModal, DialogButton, Focusable, Menu, MenuItem, Navigation, show
 import { Component, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ComponentType, type ReactNode } from 'react';
 import { useSettings } from '../data/settings';
 import { peekSteamLanguage } from '../data/steam';
-import { steamLanguageToLocale } from '../logic/format';
+import { dateLocale } from '../logic/format';
 import { LOG_PREFIX } from '../constants';
 import { tr } from '../i18n/steamText';
 import { browserStores, landscapeUrls } from '../home/artwork';
@@ -20,7 +20,7 @@ type AnyComponent = ComponentType<Record<string, unknown>>;
 const Button = DialogButton as unknown as AnyComponent;
 const Area = Focusable as unknown as AnyComponent;
 
-const mediaLocale = () => steamLanguageToLocale(peekSteamLanguage() ?? 'english');
+const mediaLocale = () => dateLocale(peekSteamLanguage() ?? 'english');
 
 export type MediaScreen = { kind: 'gallery' } | { kind: 'viewer'; id: string } | { kind: 'full'; id: string };
 export interface MediaViewProps {
