@@ -9,6 +9,7 @@ import { LOG_PREFIX, PLUGIN_NAME } from './constants';
 import { startAutoPreload } from './data/autoPreload';
 import { settings } from './data/settings';
 import { getSteamLanguage } from './data/steam';
+import { startEarlyRouter } from './logic/earlyRouter';
 import { startUpdateChecks } from './data/update';
 import { patchGamePage } from './patches/gamePage';
 import { patchHomePage } from './patches/homePage';
@@ -30,6 +31,7 @@ export default definePlugin(() => {
     const masterReady = settings.load();
     masterReady.catch((error) => console.error(`${LOG_PREFIX} failed to load settings`, error));
     const stopMenu = startMenu({ masterReady });
+    const stopEarlyRouter = startEarlyRouter(); // Home in place without Decky's 5 s wait
     void getSteamLanguage(); // resolve early so game pages render in the right locale immediately
     const unpatch = patchGamePage();
     const unpatchHome = patchHomePage(); // never throws; applied after and independent of the game page patch
@@ -57,6 +59,7 @@ export default definePlugin(() => {
             // Each step on its own: one that throws must not leave the others applied.
             const steps: [string, () => void][] = [
                 ['floating menu stop', stopMenu],
+                ['early router stop', stopEarlyRouter],
                 ['game page unpatch', unpatch],
                 ['Home unpatch', unpatchHome],
                 ['Downloads unpatch', unpatchDownloads],

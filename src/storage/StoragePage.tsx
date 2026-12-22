@@ -5,6 +5,7 @@ import { browserStores, heroUrls, landscapeUrls } from '../home/artwork';
 import { takeSteamFocus } from '../home/steamFocus';
 import { createStorageBindings, type StorageBindings, type StorageSnapshot } from '../menu/steam/storage';
 import { moveQuestion, refocusKey, refusal, storageView, uninstallQuestion, type Question, type GameRow, type StorageView } from './storageModel';
+import { tr } from '../i18n/steamText';
 import { storageStyles } from './storageStyles';
 
 export { STORAGE_ROUTE } from './route';
@@ -39,7 +40,7 @@ export function StoragePageView({ view, art, hero, onPick, onRow, onBack }: View
         {hero && <div className="gg-storage-hero" style={{ backgroundImage: `url("${hero}")` }} />}
         <div className="gg-storage-shade" />
         <div className="gg-storage-page">
-            <h1 className="gg-storage-title">Storage</h1>
+            <h1 className="gg-storage-title">{tr('storage')}</h1>
             {view.loading ? null : !view.available ? <p className="gg-storage-unavailable">Storage is unavailable.</p> :
                 <Focusable className="gg-storage-columns" flow-children="row">
                     <Focusable className="gg-storage-drives" flow-children="column">

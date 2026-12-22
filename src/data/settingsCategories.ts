@@ -56,7 +56,7 @@ export function categorySummary(id: CategoryId, s: Settings, c: SummaryContext):
         }
         case 'status-bar':
             if (!s.spotlightHome) return 'Needs Spotlight Home';
-            return `Status bar ${s.homeStatusBar ? 'on' : 'off'}${s.homeStatusBar && s.chromeEveryPage ? ' · Every page' : ''}`;
+            return `${s.homeStatusBar ? 'Status bar on' : 'Status bar off'}${s.homeStatusBar && s.chromeEveryPage ? ' · Every page' : ''}`;
         case 'menu': return c.menuEnabled ? `Game Glance menu on · ${c.socialKeyboard === 'radial' ? 'Radial' : 'Compact'} keyboard` : 'Game Glance menu off';
         case 'screensaver':
             if (!c.screensaverAvailable) return 'Needs a newer Steam';

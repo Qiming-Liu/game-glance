@@ -2,6 +2,8 @@
  * Which stats the Library page shows (Michael, 2026-11-27, mock-up "Library Layout Round 3"): up to six, picked with ticks
  * in the page's Options (and Game Glance's settings), always shown in this fixed order. Pure.
  */
+import { tr } from '../i18n/steamText';
+
 export type LibraryStatId = 'achievements' | 'hltb' | 'played' | 'lastPlayed' | 'disk' | 'metacritic' | 'protondb';
 
 export const LIBRARY_STAT_IDS: readonly LibraryStatId[] = ['achievements', 'hltb', 'played', 'lastPlayed', 'disk', 'metacritic', 'protondb'];
@@ -10,10 +12,10 @@ export const MAX_LIBRARY_STATS = 6;
 export const DEFAULT_LIBRARY_STATS: readonly LibraryStatId[] = ['achievements', 'hltb', 'played', 'lastPlayed', 'disk', 'metacritic'];
 
 export const LIBRARY_STAT_LABELS: Record<LibraryStatId, string> = {
-    achievements: 'Achievements',
+    get achievements() { return tr('achievements'); },
     hltb: 'HowLongToBeat main story',
-    played: 'Played',
-    lastPlayed: 'Last played',
+    get played() { return tr('played'); },
+    get lastPlayed() { return tr('lastPlayed'); },
     disk: 'On disk / Required space',
     metacritic: 'Metacritic',
     protondb: 'ProtonDB',

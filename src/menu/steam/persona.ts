@@ -1,3 +1,4 @@
+import { tr } from '../../i18n/steamText';
 import type { PickerOption } from '../components/MenuPicker';
 
 /** Steam's own status choices (EPersonaState): Offline 0, Online 1, Away 3, Invisible 7. */
@@ -6,10 +7,10 @@ export interface PersonaView { value: PersonaValue | null; text: string; dot: st
 export interface FriendStoreLike { m_eUserPersonaState?: number; SetUserPersonaState?(value: number): void; AddPersonaStateChangedCallback?(callback: () => void): unknown }
 
 export const PERSONA_OPTIONS: PickerOption<PersonaValue>[] = [
-    { id: 1, label: 'Online', dot: '#57cbde' },
-    { id: 3, label: 'Away', dot: '#7f8a96' },
-    { id: 7, label: 'Invisible', sub: 'Appear offline, still chat', dot: 'ring' },
-    { id: 0, label: 'Offline', sub: 'Sign out of Friends', dot: '#3d4450' },
+    { id: 1, get label() { return tr('online'); }, dot: '#57cbde' },
+    { id: 3, get label() { return tr('away'); }, dot: '#7f8a96' },
+    { id: 7, get label() { return tr('invisible'); }, sub: 'Appear offline, still chat', dot: 'ring' },
+    { id: 0, get label() { return tr('offline'); }, sub: 'Sign out of Friends', dot: '#3d4450' },
 ];
 
 /** The pill for Steam's status value: one of the four as itself; Snooze (4) reads Away and any other Online, unticked. */

@@ -1,7 +1,10 @@
 import { ConfirmModal, DialogButton, Focusable, Menu, MenuItem, Navigation, showContextMenu, showModal } from '@decky/ui';
 import { Component, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ComponentType, type ReactNode } from 'react';
 import { useSettings } from '../data/settings';
+import { peekSteamLanguage } from '../data/steam';
+import { steamLanguageToLocale } from '../logic/format';
 import { LOG_PREFIX } from '../constants';
+import { tr } from '../i18n/steamText';
 import { browserStores, landscapeUrls } from '../home/artwork';
 import { NAV_MAINTAIN_X } from '../home/focusZones';
 import { takeSteamFocus } from '../home/steamFocus';
@@ -16,6 +19,8 @@ import { sharedMediaBindings, type MediaBindings } from './steamMedia';
 type AnyComponent = ComponentType<Record<string, unknown>>;
 const Button = DialogButton as unknown as AnyComponent;
 const Area = Focusable as unknown as AnyComponent;
+
+const mediaLocale = () => steamLanguageToLocale(peekSteamLanguage() ?? 'english');
 
 export type MediaScreen = { kind: 'gallery' } | { kind: 'viewer'; id: string } | { kind: 'full'; id: string };
 export interface MediaViewProps {
@@ -81,7 +86,7 @@ function itemButtons(p: MediaViewProps, item: MediaItem, menu: MenuUse = 'steam'
 function Tile({ p, item }: { p: MediaViewProps; item: MediaItem }) {
     const name = p.name(item) ?? '';
     return <Button className="gg-media-tile" data-gg-focus={`media:${item.id}`} aria-label={name || (isShot(item) ? 'Screenshot' : 'Recording')}
-        onClick={() => p.onOpen(item)} onOKActionDescription={isShot(item) ? 'View' : 'Play'} {...itemButtons(p, item)}
+        onClick={() => p.onOpen(item)} onOKActionDescription={isShot(item) ? 'View' : tr('play')} {...itemButtons(p, item)}
         onFocus={(evt: { currentTarget?: HTMLElement } | undefined) => {
             const el = evt?.currentTarget;
             if (el) keepCoverInView(el.closest<HTMLElement>('.gg-media-grid'), el, RING_ROOM, footerRoomPx(el));
@@ -180,7 +185,7 @@ function Viewer({ p, shot, shots }: { p: MediaViewProps; shot: ShotItem; shots: 
         <Area className="gg-media-panel" flow-children="column">
             {/* The name, never the logo (Michael, PS5 check: SIGNALIS's logo did not fit the card). */}
             {name && <h2 className="gg-media-panel-name">{name}</h2>}
-            <span className="gg-media-panel-line">{formatWhen(shot.created, p.now)}</span>
+            <span className="gg-media-panel-line">{formatWhen(shot.created, p.now, mediaLocale())}</span>
             <span className="gg-media-panel-line">{`Screenshot · ${shot.width} × ${shot.height}`}</span>
             {shot.uploaded && <span className="gg-media-uploaded">Uploaded</span>}
             <Area className="gg-media-actions" flow-children="column">
@@ -212,7 +217,7 @@ function FullScreen({ p, shot, shots }: { p: MediaViewProps; shot: ShotItem; sho
         </Button>
         <div className="gg-media-strip" data-visible={p.stripVisible}>
             {name && <span className="gg-media-strip-name">{name}</span>}
-            <span>{formatWhen(shot.created, p.now)}</span>
+            <span>{formatWhen(shot.created, p.now, mediaLocale())}</span>
             <span className="gg-media-strip-count">{`${shots.findIndex(s => s.id === shot.id) + 1} of ${shots.length}`}</span>
         </div>
         {p.message && <div className="gg-media-toast" role="status">{p.message}</div>}
@@ -297,7 +302,7 @@ export function MediaPage({ bindings, native, openItem = null, gameId = null }: 
     const list = useMemo(() => tabItems(sourceItems, tab), [items, tab, gameId]);
     const shots = useMemo(() => list.filter((i): i is ShotItem => i.kind === 'shot'), [list]);
     const now = new Date();
-    const groups = useMemo(() => dayGroups(list, now), [list, now.toDateString()]);
+    const groups = useMemo(() => dayGroups(list, now, mediaLocale()), [list, now.toDateString()]);
     const tabs = useMemo<KitTab[]>(() => {
         const scoped = mediaTabs(sourceItems);
         return gameId !== null ? scoped : [...scoped, { key: 'games', label: 'Games', count: games.length }];

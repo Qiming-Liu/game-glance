@@ -134,7 +134,7 @@ export function DownloadsPageView({ view, art, hero, logo, onCurrent, onQueue, o
             <Focusable className="gg-dl-columns" flow-children="row">
                 <Focusable className="gg-dl-side" flow-children="column">
                     {current.action
-                        ? <Button className="gg-dl-card" data-gg-focus="downloads:current" onClick={onCurrent} onOKActionDescription={current.action === 'pause' ? 'Pause' : 'Resume'}>{cardBody}</Button>
+                        ? <Button className="gg-dl-card" data-gg-focus="downloads:current" onClick={onCurrent} onOKActionDescription={tr(current.action === 'pause' ? 'pause' : 'resume')}>{cardBody}</Button>
                         : <div className="gg-dl-card gg-dl-network">{cardBody}</div>}
                     <div className="gg-dl-network">
                         <span className="gg-dl-net-figures">

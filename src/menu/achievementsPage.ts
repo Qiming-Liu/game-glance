@@ -1,3 +1,4 @@
+import { tr } from '../i18n/steamText';
 import { allSets, type SetSchema, type SetUser } from './achievementSets';
 
 /**
@@ -41,8 +42,8 @@ const DAY = 86_400;
 export function whenText(when: number, now: number, locale: string): string {
     const day = (s: number) => { const d = new Date(s * 1000); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 1000 / DAY); };
     const days = day(now) - day(when);
-    if (days <= 0) return 'Today';
-    if (days === 1) return 'Yesterday';
+    if (days <= 0) return tr('today');
+    if (days === 1) return tr('yesterday');
     if (days < 7) return `${days} days ago`;
     const sameYear = new Date(when * 1000).getFullYear() === new Date(now * 1000).getFullYear();
     return new Intl.DateTimeFormat(locale, sameYear ? { month: 'short', day: 'numeric' } : { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(when * 1000));

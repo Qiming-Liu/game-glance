@@ -1,3 +1,5 @@
+import { tr } from '../i18n/steamText';
+
 /** A screenshot as Steam lists it (SteamClient.Screenshots.GetAllAppsLocalScreenshotsRange). */
 export interface RawShot { nAppID: number; strGameID: string; hHandle: number; nWidth: number; nHeight: number; nCreated: number; strUrl: string; bUploaded: boolean; ePrivacy: number }
 /** A recording's summary as Steam's CGameRecordingStore (window.g_GRS) holds it. */
@@ -41,8 +43,6 @@ export function itemsForGame(items: MediaItem[], gameId: string): MediaItem[] {
     return items.filter(item => item.gameId === gameId);
 }
 
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-
 /** Steam's own helper (sp.js): a relative screenshot path is served from its loopback host. */
 export function shotUrl(strUrl: string): string {
     return strUrl.startsWith('https://') ? strUrl : `https://steamloopback.host/${strUrl}`;
@@ -83,30 +83,32 @@ export function mediaTabs(items: MediaItem[]): { key: MediaTab; label: string; c
 
 const dayKey = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
 
+/** "12 November", with the year when it isn't this year. */
+const dateText = (d: Date, now: Date, locale: string) =>
+    new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: d.getFullYear() === now.getFullYear() ? undefined : 'numeric' }).format(d);
+
 /** "Today", "Yesterday", else "12 November", with the year when it isn't this year; local time. */
-export function dayLabel(unixSeconds: number, now: Date): string {
+export function dayLabel(unixSeconds: number, now: Date, locale = 'en-GB'): string {
     const d = new Date(unixSeconds * 1000);
-    if (dayKey(d) === dayKey(now)) return 'Today';
+    if (dayKey(d) === dayKey(now)) return tr('today');
     const y = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
-    if (dayKey(d) === dayKey(y)) return 'Yesterday';
-    const day = `${d.getDate()} ${MONTHS[d.getMonth()]}`;
-    return d.getFullYear() === now.getFullYear() ? day : `${day} ${d.getFullYear()}`;
+    if (dayKey(d) === dayKey(y)) return tr('yesterday');
+    return dateText(d, now, locale);
 }
 
 /** The viewer's "12 November, 21:14" (the year when not this year); local time. */
-export function formatWhen(unixSeconds: number, now: Date): string {
+export function formatWhen(unixSeconds: number, now: Date, locale = 'en-GB'): string {
     const d = new Date(unixSeconds * 1000);
-    const day = `${d.getDate()} ${MONTHS[d.getMonth()]}${d.getFullYear() === now.getFullYear() ? '' : ` ${d.getFullYear()}`}`;
-    return `${day}, ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    return `${dateText(d, now, locale)}, ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 }
 
-export function dayGroups(items: MediaItem[], now: Date): { label: string; items: MediaItem[] }[] {
+export function dayGroups(items: MediaItem[], now: Date, locale?: string): { label: string; items: MediaItem[] }[] {
     const groups: { key: string; label: string; items: MediaItem[] }[] = [];
     for (const item of items) {
         const key = dayKey(new Date(item.created * 1000));
         const last = groups[groups.length - 1];
         if (last && last.key === key) last.items.push(item);
-        else groups.push({ key, label: dayLabel(item.created, now), items: [item] });
+        else groups.push({ key, label: dayLabel(item.created, now, locale), items: [item] });
     }
     return groups.map(({ label, items: list }) => ({ label, items: list }));
 }

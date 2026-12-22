@@ -1,3 +1,4 @@
+import { tr } from '../i18n/steamText';
 /**
  * Which game stats show on Home and the game page (docs/superpowers/specs/2026-11-10-game-info-slots): three ordered stat
  * slots and one featured slot. Each slot holds a stat or nothing. Nothing shows twice: picking a stat another slot holds
@@ -31,7 +32,7 @@ export const DEFAULT_SLOTS: GameInfoSlots = { stats: ['played', 'achievements', 
 
 export const STAT_LABELS: Record<StatId, string> = {
     played: 'Play time',
-    achievements: 'Achievements',
+    get achievements() { return tr('achievements'); },
     protondb: 'ProtonDB',
     hltb: 'HowLongToBeat',
     metacritic: 'Metacritic',

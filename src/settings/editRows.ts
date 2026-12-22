@@ -1,3 +1,4 @@
+import { tr } from '../i18n/steamText';
 import { minutes } from './settingsGlance';
 import type { EntryKey } from './settingsModel';
 
@@ -105,14 +106,14 @@ const SPECS: Partial<Record<EntryKey, Spec[]>> = {
         { toggle: 'disable_toasts_in_game', label: 'Show them while in game', invert: true },
         { toggle: 'play_sound_on_toast', label: 'Play a sound' },
         { heading: 'By kind' },
-        { toggle: 'achievement_notification_toast', label: 'Achievements' },
+        { toggle: 'achievement_notification_toast', get label() { return tr('achievements'); } },
         { toggle: 'enable_screenshot_notification', label: 'Screenshots' },
         { toggle: 'controllerconnect_notification_toast', label: 'Controller connected' },
         { toggle: 'controller_low_battery_notification_toast', label: 'Controller battery low' },
         { toggle: 'show_family_sharing_notifications', label: 'Family sharing' },
     ],
     interface: [
-        { heading: 'Library' },
+        { get heading() { return tr('library'); } },
         { toggle: 'library_low_bandwidth_mode', label: 'Low bandwidth mode' },
         { toggle: 'library_low_perf_mode', label: 'Low performance mode' },
         { toggle: 'library_disable_community_content', label: 'Hide community content' },

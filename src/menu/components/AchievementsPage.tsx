@@ -9,6 +9,7 @@ import type { GameContext } from '../model';
 import { achievementSets } from '../steam/achievementSets';
 import type { NativeRequest } from '../steam/runtime';
 import { MenuAction } from './MenuAction';
+import { tr } from '../../i18n/steamText';
 import { Crumb } from './SettingRows';
 import { NOTIFICATION_FOCUS_INSET, revealWithin } from '../socialScroll';
 import { takeSteamFocus } from '../../home/steamFocus';
@@ -60,7 +61,7 @@ const ownScroll = (column: HTMLDivElement | null) => {
 export function AchievementsPageView({ game, page, loading = false, onPick, onEnter, onLeaveList, sort = 'closest', onSort, onTogglePin, openSteam }: ViewProps) {
     const steam = <MenuAction id="achievements:steam" className="gg-ach-steam" onAction={openSteam}>Open full list in Steam</MenuAction>;
     if (!page) return <>
-        <Crumb parent={game} title="Achievements" />
+        <Crumb parent={game} title={tr('achievements')} />
         <p className="gg-ach-note">{loading ? 'Loading achievements…' : 'Could not load achievements.'}</p>
         <Focusable className="gg-ach-actions" flow-children="row">{steam}</Focusable>
     </>;
@@ -70,7 +71,7 @@ export function AchievementsPageView({ game, page, loading = false, onPick, onEn
     };
     const leaveList = (event?: CancelEvent) => { event?.stopPropagation?.(); event?.preventDefault?.(); onLeaveList?.(); };
     return <div className="gg-ach-page">
-        <Crumb parent={game} title="Achievements" aside={<span className="gg-ach-header">{page.header}</span>} />
+        <Crumb parent={game} title={tr('achievements')} aside={<span className="gg-ach-header">{page.header}</span>} />
         <Focusable className="gg-ach" flow-children="row">
             <Focusable className="gg-ach-left" flow-children="column">
             {/* One header row per column, the pill's height, outside the scrolling lists: titles and first cards line up. */}

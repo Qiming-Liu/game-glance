@@ -1,4 +1,5 @@
 /** Game Glance's Library (spec 2026-11-19-library-page-design §2, §4): its tabs, sorting and which Steam paths it takes. */
+import { tr } from '../i18n/steamText';
 
 export interface LibGame {
     appId: number;
@@ -21,7 +22,7 @@ export type TabKey = 'recent' | 'all' | 'installed' | 'nonSteam' | 'collections'
 export interface LibTab { key: TabKey; label: string; count: number | null }
 export type SortKey = 'lastPlayed' | 'name' | 'playtime' | 'size' | 'metacritic';
 export const SORTS: SortKey[] = ['lastPlayed', 'name', 'playtime', 'size', 'metacritic'];
-export const SORT_LABELS: Record<SortKey, string> = { lastPlayed: 'Last played', name: 'Name', playtime: 'Playtime', size: 'Size on disk', metacritic: 'Metacritic' };
+export const SORT_LABELS: Record<SortKey, string> = { get lastPlayed() { return tr('lastPlayed'); }, name: 'Name', playtime: 'Playtime', size: 'Size on disk', metacritic: 'Metacritic' };
 /** Steam's own collections that repeat another tab (Uncategorized, Locally Installed Games) or are never shown (hidden). */
 export const HIDDEN_COLLECTIONS = ['uncategorized', 'local-install', 'hidden'];
 const FAVORITES = 'favorite';
@@ -38,11 +39,11 @@ export function buildTabs(s: LibrarySnapshot): LibTab[] {
     const tabs: LibTab[] = [];
     if (s.games.some(g => g.lastPlayed > 0)) tabs.push({ key: 'recent', label: 'Recently played', count: null });
     tabs.push({ key: 'all', label: 'All games', count: steamGames(s).length });
-    tabs.push({ key: 'installed', label: 'Installed', count: s.games.filter(g => g.installed).length });
+    tabs.push({ key: 'installed', label: tr('installed'), count: s.games.filter(g => g.installed).length });
     for (const c of shownCollections(s)) tabs.push({ key: colKey(c.id), label: c.name, count: c.appIds.length });
     const shortcuts = s.games.filter(g => g.shortcut).length;
     if (shortcuts > 0) tabs.push({ key: 'nonSteam', label: 'Non-Steam', count: shortcuts });
-    tabs.push({ key: 'collections', label: 'Collections', count: null });
+    tabs.push({ key: 'collections', label: tr('collections'), count: null });
     return tabs;
 }
 

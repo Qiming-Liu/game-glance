@@ -7,6 +7,9 @@ import { settings, useSettings } from '../data/settings';
 import { NAV_MAINTAIN_X } from '../home/focusZones';
 import { useProton } from '../data/useProton';
 import type { ProtonResult } from '../data/protondb';
+import { peekSteamLanguage } from '../data/steam';
+import { steamLanguageToLocale } from '../logic/format';
+import { tr } from '../i18n/steamText';
 import { browserStores, capsuleParts, capsuleUrls, customArtVersion, heroUrls } from '../home/artwork';
 import { isSquareArt, knownSquare, rememberSquare } from '../home/coverLook';
 import { knownLogo, type LogoChoice } from '../home/logo';
@@ -283,7 +286,7 @@ export function LibraryPageView(p: LibraryViewProps) {
     const lastRow = Math.ceil(p.games.length / grid.cols) - 1;
     const tiles = p.tab === 'collections';
     const shown = p.settled ? (p.previous && p.previous.appId !== p.settled.appId ? [p.previous, p.settled] : [p.settled]) : [];
-    return <PageFrame className="gg-library" title="Library" onBack={p.onBack} onOptions={p.onOptions} optionsLabel="Options"
+    return <PageFrame className="gg-library" title={tr('library')} onBack={p.onBack} onOptions={p.onOptions} optionsLabel="Options"
         onButtonDown={shoulderHandler(p.tabs.map(t => t.key), p.tab, key => p.onTab(key as TabKey))}
         backdrop={<>
             <style>{libraryStyles}</style>
@@ -331,7 +334,7 @@ export function LibraryOptionsView(p: { page: OptionsPage; stats: readonly Libra
     const { title, rows } = libraryMenuRows(p.stats);
     const check = (on: boolean) => <span className={`gg-gm-chk${on ? ' on' : ''}`} />;
     if (p.page === 'stats') return <Root label={null} cancelText="Close">
-        <div className="gg-gm gg-gm-pagehead">{CHEVRON_LEFT}<div><div className="gg-gm-eyebrow">Library</div><div className="gg-gm-title">{title}</div></div></div>
+        <div className="gg-gm gg-gm-pagehead">{CHEVRON_LEFT}<div><div className="gg-gm-eyebrow">{tr('library')}</div><div className="gg-gm-title">{title}</div></div></div>
         <Focusable className="gg-gm-page" flow-children="column" preferredFocus onCancel={backOnCancel(() => p.onPage('main'))}>
             {rows.map(r => <Item key={r.id} className="gg-gm-row" bInteractableItem disabled={r.disabled} onClick={() => p.onToggle(r.id)}>
                 {check(r.on)}<span className="gg-gm-label">{r.label}</span>
@@ -340,13 +343,13 @@ export function LibraryOptionsView(p: { page: OptionsPage; stats: readonly Libra
     </Root>;
     const shown = rows.filter(r => r.on).length;
     return <Root label={null} cancelText="Close">
-        <div className="gg-gm gg-gm-pagehead"><div><div className="gg-gm-eyebrow">Game Glance</div><div className="gg-gm-title">Library</div></div></div>
+        <div className="gg-gm gg-gm-pagehead"><div><div className="gg-gm-eyebrow">Game Glance</div><div className="gg-gm-title">{tr('library')}</div></div></div>
         <Item className="gg-gm-row" onSelected={p.onNative}><span className="gg-gm-label">Steam's library</span></Item>
         <Item className="gg-gm-row" bInteractableItem onClick={() => p.onPage('stats')}>
             <span className="gg-gm-label">Stats shown</span><span className="gg-gm-end">{`${shown} of 6`}{CHEVRON_RIGHT}</span>
         </Item>
         <Item className="gg-gm-row" bInteractableItem onClick={() => p.onCollections(!p.collections)}>
-            {check(p.collections)}<span className="gg-gm-label">Collections</span>
+            {check(p.collections)}<span className="gg-gm-label">{tr('collections')}</span>
         </Item>
     </Root>;
 }
@@ -468,7 +471,7 @@ export function LibraryPage({ bindings, routeTab }: { bindings: LibraryBindings;
     }, [settled?.appId]);
     const settingsNow = useSettings();
     const proton = useProton(settled ? { appId: settled.appId, name: settled.name, isShortcut: settled.shortcut } : null, libraryProtonWanted(settingsNow.libraryStats), true);
-    const facts = settled ? glance(settled, knownStats(settled, proton), collectionsOf(snapshot, settled.appId), new Date(), settingsNow.libraryStats, settingsNow.libraryCollections) : null;
+    const facts = settled ? glance(settled, knownStats(settled, proton), collectionsOf(snapshot, settled.appId), new Date(), settingsNow.libraryStats, settingsNow.libraryCollections, steamLanguageToLocale(peekSteamLanguage() ?? 'english')) : null;
 
     // All games warmed in warmPriority's order (centre 0: the list is already in order); nothing waits for the highlight.
     useWarmup(priority, 0, true, id => ({ isShortcut: snapshot.games.find(g => g.appId === id)?.shortcut ?? false, heroic: null }), () => bump(n => n + 1), LIBRARY_WARM);

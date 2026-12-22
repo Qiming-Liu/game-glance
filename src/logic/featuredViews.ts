@@ -1,6 +1,7 @@
 import { ProtonResult } from '../data/protondb';
 import { ProtonTier } from './protonTier';
 import { formatLastPlayed } from '../home/recents';
+import { tr } from '../i18n/steamText';
 import { protonStat } from './cleanInfo';
 import { formatHours, minutesToHours } from './format';
 import { metacriticBand, metacriticVerdict, type MetacriticBand } from './metacritic';
@@ -100,7 +101,7 @@ export function pageAchievementFacts(details: unknown, isShortcut: boolean): Ach
 }
 
 export function achievementsView(a: AchievementFacts | undefined, now: number, locale: string): FeaturedView {
-    const title = 'Achievements';
+    const title = tr('achievements');
     if (a === undefined) return loadingView(title);
     if (a.total <= 0) return emptyView(title, 'No achievements');
     const bar = Math.round((a.achieved / a.total) * 100);

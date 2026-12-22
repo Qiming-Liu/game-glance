@@ -9,6 +9,7 @@ import type { GameContext } from '../model';
 import { setsLine, setsSummary, type SetsSummary } from '../achievementSets';
 import { achievementSets } from '../steam/achievementSets';
 import type { NativeRequest } from '../steam/runtime';
+import { tr } from '../../i18n/steamText';
 import { MenuAction } from './MenuAction';
 
 const EXIT_CONFIRM_MS = 4000;
@@ -40,12 +41,12 @@ export function InGameContents({ game, stats, sets = null, hero, logo, exitArmed
             {hero && <img className="gg-ingame-art" src={hero} alt="" decoding="sync" />}
             {logo ? <img className="gg-ingame-logo" src={logo} alt={game.name} decoding="sync" /> : logo === null ? <h2>{game.name || 'Running game'}</h2> : <span className="gg-ingame-logo-slot" />}
             <span className="gg-ingame-cue">
-                <span className="gg-ingame-cue-text"><span className="gg-ingame-resume-word">Resume</span>{stats.sessionMinutes !== null && <span className="gg-ingame-session">{formatSession(stats.sessionMinutes)}</span>}</span>
+                <span className="gg-ingame-cue-text"><span className="gg-ingame-resume-word">{tr('resume')}</span>{stats.sessionMinutes !== null && <span className="gg-ingame-session">{formatSession(stats.sessionMinutes)}</span>}</span>
                 <span className="gg-ingame-play"><LuPlay aria-hidden="true" /></span>
             </span>
         </MenuAction>
         <Focusable className="gg-menu-grid gg-ingame-grid" flow-children="grid" navEntryPreferPosition={NavEntryPositionPreferences.MAINTAIN_X}>
-            <MenuAction id="in-game:achievements" onAction={openAchievements && game.kind !== 'non-steam' ? openAchievements : open('achievements')}><LuTrophy aria-hidden="true" /><span className="gg-ingame-label"><strong>Achievements</strong>
+            <MenuAction id="in-game:achievements" onAction={openAchievements && game.kind !== 'non-steam' ? openAchievements : open('achievements')}><LuTrophy aria-hidden="true" /><span className="gg-ingame-label"><strong>{tr('achievements')}</strong>
                 {sets ? <><small>{setsLine(sets)}</small><span className="gg-ingame-sets" aria-hidden="true">
                     {/* One bar per set, as wide as the set: the base game blue, other sets gold; one the player cannot earn is a faint track. */}
                     {sets.bars.map(bar => <span key={bar.id} className="gg-ingame-set" style={{ flexGrow: bar.size }} data-base={bar.base ? '' : undefined} data-locked={bar.earnable || bar.complete ? undefined : ''}>
