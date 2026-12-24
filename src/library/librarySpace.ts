@@ -1,7 +1,7 @@
 /**
  * The space uninstalled games need, for the Library's "Required space" (PS5 check 2026-11-19). Steam's details store keeps
  * only games Steam loaded itself; for the rest Steam's RegisterForAppDetails callback carries the details. Home's details
- * loop asks each game once per session and keeps 64 in its memo, so sizes were lost: the Library asks on its own and keeps
+ * loop asks each game once per session and then kept 64 in its memo, so sizes were lost: the Library asks on its own and keeps
  * every size for the session (a number per game).
  */
 const sizes = new Map<number, number>();

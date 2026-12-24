@@ -30,7 +30,8 @@ function prereleaseParts(text: string): string[] | null {
     const suffix = text.trim().split('+', 1)[0].match(/-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)$/)?.[1];
     return suffix ? suffix.split('.') : null;
 }
-export const isPreRelease = (text: string): boolean => prereleaseParts(text) !== null;
+/** This fork's own releases end in "+" ("4.0.0-rc.6+"): not pre-releases, whatever upstream version they are built on. */
+export const isPreRelease = (text: string): boolean => prereleaseParts(text) !== null && !text.trim().endsWith('+');
 
 /**
  * Whether `latest` is a higher version than `current` (2.0.10 > 2.0.9; 2.1 = 2.1.0). False if either is not a version.

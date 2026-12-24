@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createCache } from '../../src/data/cache';
 import { memoryKv } from '../../src/data/kv';
-import { checkForUpdate, installUpdate, isNewer, LATEST_TTL_MS, latestReleases, parseVersion, pickRelease, resetUpdateCheck, UPDATE_CHECK_EVERY_MS } from '../../src/data/update';
+import { checkForUpdate, installUpdate, isNewer, isPreRelease, LATEST_TTL_MS, latestReleases, parseVersion, pickRelease, resetUpdateCheck, UPDATE_CHECK_EVERY_MS } from '../../src/data/update';
 
 const SHA = 'a'.repeat(64);
 const release = (over: Record<string, unknown> = {}) => ({
@@ -83,6 +83,27 @@ describe('checkForUpdate', () => {
         expect(await checkForUpdate(deps(null, async () => release()))).toEqual({ status: 'error', current: null });
         expect(await checkForUpdate({ currentVersion: async () => { throw new Error('no backend'); }, latestRelease: async () => release() })).toEqual({ status: 'error', current: null });
         warn.mockRestore();
+    });
+});
+
+describe("this fork's releases (4.0.0-rc.6+)", () => {
+    const offered = async (tag_name: string, current: string) => {
+        const state = await checkForUpdate({ currentVersion: async () => current, latestRelease: async () => release({ tag_name }) });
+        return state.status === 'available' ? state.release.version : state.status;
+    };
+    it('are releases, not pre-releases', () => {
+        expect(isPreRelease('4.0.0-rc.6+')).toBe(false);
+        expect(isPreRelease('4.0.0-rc.6')).toBe(true);
+        expect(pickRelease(release({ tag_name: '4.0.0-rc.6+' }))?.version).toBe('4.0.0-rc.6+');
+        expect(pickRelease(release({ tag_name: '4.0.0-rc.6+', prerelease: true }))).toBeNull();
+    });
+    it('offers the next one, never the same or an older one', async () => {
+        expect(await offered('4.0.0-rc.7+', '4.0.0-rc.6+')).toBe('4.0.0-rc.7+');
+        expect(await offered('4.0.0-rc.10+', '4.0.0-rc.9+')).toBe('4.0.0-rc.10+');
+        expect(await offered('4.0.0+', '4.0.0-rc.7+')).toBe('4.0.0+');
+        expect(await offered('4.0.1-rc.1+', '4.0.0+')).toBe('4.0.1-rc.1+');
+        for (const [tag, current] of [['4.0.0-rc.6+', '4.0.0-rc.6+'], ['4.0.0-rc.6+', '4.0.0-rc.7+'], ['4.0.0-rc.7+', '4.0.0+'], ['4.0.0+', '4.0.0+']])
+            expect(await offered(tag, current)).toBe('upToDate');
     });
 });
 

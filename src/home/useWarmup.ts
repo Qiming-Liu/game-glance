@@ -39,13 +39,14 @@ export interface WarmGame {
     name: string;
 }
 
-/** Steps a caller can leave out (all on for Home): the Library shows no pills, wide cards, descriptions or player counts. */
-export interface WarmParts { pills?: boolean; cardArt?: boolean; descriptions?: boolean; players?: boolean }
+/** Steps a caller can leave out (all on for Home): the Library shows no pills, Home hero art, wide cards, descriptions or player counts. */
+export interface WarmParts { pills?: boolean; art?: boolean; cardArt?: boolean; descriptions?: boolean; players?: boolean }
 
 /** Which optional steps run: the caller's parts, then the settings that already turn a step off for Home. */
 export function warmSteps(parts: WarmParts | undefined, s: { playerCountPill: boolean; cleanPage: boolean; homeRowStyle: Parameters<typeof rowShowsWideCards>[0] }) {
     return {
         pills: parts?.pills ?? true,
+        art: parts?.art ?? true,
         cardArt: (parts?.cardArt ?? true) && rowShowsWideCards(s.homeRowStyle),
         descriptions: (parts?.descriptions ?? true) && !s.cleanPage,
         players: (parts?.players ?? true) && s.playerCountPill,
@@ -107,7 +108,7 @@ export function useWarmup(games: WarmGame[], centre: number, ready: boolean, inf
             const artDeps: ArtWarmDeps = { has: artKnown, resolve: resolveArt, sleep };
             const cardDeps: ArtWarmDeps = { has: cardArtKnown, resolve: warmCardArt, sleep };
             // Minimal draws no wide card: no wide card art to warm (a later switch to Steam or Spotlight loads it as shown).
-            const art = Promise.all([warmArt(ids, artDeps, isCancelled), steps.cardArt ? warmArt(ids, cardDeps, isCancelled) : undefined]);
+            const art = Promise.all([steps.art ? warmArt(ids, artDeps, isCancelled) : undefined, steps.cardArt ? warmArt(ids, cardDeps, isCancelled) : undefined]);
             // The persisted counts first: no delay, so the chip is there on the very first selection after a restart.
             let seeded = false;
             for (const game of ordered) {

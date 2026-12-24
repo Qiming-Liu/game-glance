@@ -69,3 +69,7 @@ it('lists published prereleases separately and keeps stable available for rollba
     ]);
     expect(versions.map(r => r.version)).toEqual(['4.0.0-rc.10', '4.0.0-rc.2', '4.0.0-rc.1', '4.0.0-beta.1', '3.6.0']);
 });
+
+it("lists each of this fork's releases without asking for prereleases", () => {
+    expect(pickVersionCatalog(['4.0.0-rc.6+', '4.0.0+', '4.0.0-rc.7+'].map((v) => release(v))).map(r => r.version)).toEqual(['4.0.0+', '4.0.0-rc.7+', '4.0.0-rc.6+']);
+});

@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 vi.mock('@decky/ui', () => ({ DialogButton: 'button', Focusable: 'div', Navigation: {}, showContextMenu: () => {}, Menu: 'div', MenuItem: 'div' }));
 vi.mock('../../src/home/navSound', () => ({ playNavSound: vi.fn() }));
 import { PageFrame, shoulderHandler } from '../../src/pageKit/PageKit';
-import { CoverImg, LibraryLogo, LibraryPageView, type LibraryViewProps } from '../../src/library/LibraryPage';
+import { CoverImg, LibraryLogo, LibraryPageView, LIBRARY_WARM, type LibraryViewProps } from '../../src/library/LibraryPage';
 import { ensureNativeReset, libraryProtonWanted } from '../../src/library/libraryGate';
 import { initialTab, libraryMemory, restoreFocus } from '../../src/library/libraryState';
 import { warmSteps } from '../../src/home/useWarmup';
@@ -58,10 +58,10 @@ describe('review fix 4: ProtonDB only when it is asked for', () => {
 });
 
 describe('review fix 5: the Library warms only what it shows', () => {
-    it('Home warms everything its settings ask for', () => expect(warmSteps(undefined, { playerCountPill: true, cleanPage: false, homeRowStyle: 'steam' })).toEqual({ pills: true, cardArt: true, descriptions: true, players: true }));
-    it('the Library asks for none of the extras', () => expect(warmSteps({ pills: false, cardArt: false, descriptions: false, players: false }, { playerCountPill: true, cleanPage: false, homeRowStyle: 'steam' }))
-        .toEqual({ pills: false, cardArt: false, descriptions: false, players: false }));
-    it('settings still turn steps off for Home', () => expect(warmSteps(undefined, { playerCountPill: false, cleanPage: true, homeRowStyle: 'minimal' })).toEqual({ pills: true, cardArt: false, descriptions: false, players: false }));
+    it('Home warms everything its settings ask for', () => expect(warmSteps(undefined, { playerCountPill: true, cleanPage: false, homeRowStyle: 'steam' })).toEqual({ pills: true, art: true, cardArt: true, descriptions: true, players: true }));
+    it('the Library asks for none of the extras', () => expect(warmSteps(LIBRARY_WARM, { playerCountPill: true, cleanPage: false, homeRowStyle: 'steam' }))
+        .toEqual({ pills: false, art: false, cardArt: false, descriptions: false, players: false }));
+    it('settings still turn steps off for Home', () => expect(warmSteps(undefined, { playerCountPill: false, cleanPage: true, homeRowStyle: 'minimal' })).toEqual({ pills: true, art: true, cardArt: false, descriptions: false, players: false }));
 });
 
 describe('review fix 6: a cover that is gone falls back to where it was', () => {

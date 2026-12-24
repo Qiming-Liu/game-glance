@@ -1,6 +1,6 @@
 import { fetchNoCors } from '@decky/api';
 import { cache, Cache, DAY_MS } from './cache';
-import { isNewer, isPreRelease, parseVersion, pickRelease, Release } from './update';
+import { isNewer, parseVersion, pickRelease, Release } from './update';
 
 const FRESH_KEY = 'update:catalog:fresh:v2';
 const SNAPSHOT_KEY = 'update:catalog:complete';
@@ -14,7 +14,8 @@ export function pickVersionCatalog(rows: unknown[]): Release[] {
         if (!release || isNewer('3.5.0', release.version)) continue;
         const parts = parseVersion(release.version)!;
         while (parts.length > 1 && parts[parts.length - 1] === 0) parts.pop();
-        const key = isPreRelease(release.version) ? release.version.split('+')[0] : parts.join('.');
+        const base = release.version.split('+')[0];
+        const key = base.includes('-') ? base : parts.join('.');
         if (!kept.has(key)) kept.set(key, release);
     }
     return [...kept.values()].sort((a, b) => isNewer(a.version, b.version) ? -1 : isNewer(b.version, a.version) ? 1 : 0);

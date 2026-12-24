@@ -21,6 +21,11 @@ describe('detailsMemo', () => {
         noteDetails(Number.NaN, { libraryAssets: { strHeroImage: 'a' } });
         expect(memoDetails(0)).toBeUndefined();
     });
+    it("keeps Home's games through the warm-up of a big library", () => {
+        for (let id = 1; id <= 1000; id++) noteDetails(id, { libraryAssets: { strHeroImage: `${id}.jpg` }, achievements: { nTotal: 10, nAchieved: 1 } });
+        expect(memoDetails(1)).toEqual({ strHeroImage: '1.jpg' });
+        expect(memoAchievements(1)).toEqual({ achieved: 1, total: 10 });
+    });
     it('is bounded: the oldest game goes first', () => {
         for (let id = 1; id <= DETAILS_MEMO_MAX + 2; id++) noteDetails(id, { libraryAssets: { strHeroImage: `${id}.jpg` } });
         expect(memoDetails(1)).toBeUndefined();

@@ -17,6 +17,10 @@ describe('versionChoices', () => {
         expect(choices.map(c => c.label)).toEqual(['4.0.0-rc.1 · prerelease · installed', '3.6.1 · latest stable', '3.6.0']);
         expect(choices[0]).toMatchObject({ installed: true, prerelease: true });
     });
+    it("shows this fork's releases as stable", () => {
+        expect(versionChoices([release('4.0.0-rc.7+'), release('4.0.0-rc.6+')], { current: '4.0.0-rc.6+', showPrereleases: false }).map(c => c.label))
+            .toEqual(['4.0.0-rc.7+ · latest stable', '4.0.0-rc.6+ · installed']);
+    });
     it('marks nothing installed when the running version is unknown', () => {
         expect(versionChoices(catalog, { current: null, showPrereleases: false }).some(c => c.installed)).toBe(false);
     });

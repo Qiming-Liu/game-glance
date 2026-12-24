@@ -59,8 +59,8 @@ export function libraryGrid(_width: number, _height: number): LibraryGrid {
     return { cols: 10, coverW: 158, coverH: 238, gap: 16 };
 }
 const DEFAULT_GRID = libraryGrid(1920, 1080);
-/** The Library shows hero/logo art, achievements and HowLongToBeat only (ProtonDB follows Home's Game info slot rule). */
-const LIBRARY_WARM = { pills: false, cardArt: false, descriptions: false, players: false };
+/** The Library warms achievements and HowLongToBeat only: its art loads with the highlight (preloadHero), ProtonDB follows its own stats. */
+export const LIBRARY_WARM = { pills: false, art: false, cardArt: false, descriptions: false, players: false };
 
 /** The rows to mount around the highlighted cover; `last` is -1 for an empty list. */
 export function visibleRows(focusIndex: number, total: number, cols: number = GRID.cols): { first: number; last: number } {
@@ -394,7 +394,7 @@ function focusKey(root: ParentNode | null | undefined, key: string): boolean {
 
 /**
  * A game's required space: Steam's own details store first (it keeps every game it loaded; Game Glance's details memo
- * keeps 64, and warming the whole library pushed sizes out of it), then that memo. Positive numbers only; never throws.
+ * kept 64, and warming the whole library pushed sizes out of it), then that memo. Positive numbers only; never throws.
  */
 export function requiredSpace(store: { GetAppDetails?(appId: number): { lDiskSpaceRequiredBytes?: unknown } | null | undefined } | undefined,
     appId: number, memo: (appId: number) => number | undefined): number | undefined {

@@ -25,8 +25,8 @@ export interface LibraryAssets {
     strLogoImage?: string;
 }
 
-/** At most this many games are remembered; the oldest go first. */
-export const DETAILS_MEMO_MAX = 64;
+/** At most this many games are remembered; the oldest go first. Holds a whole library: its warm-up must not push out Home's games. */
+export const DETAILS_MEMO_MAX = 2000;
 
 const memo = new Map<number, LibraryAssets>();
 const achievementMemo = new Map<number, KnownAchievements>();
